@@ -1,0 +1,21 @@
+# Runs offline with the mock provider. Swap in real models, e.g. anthropic:<model-id>.
+name: demo-suite
+models:
+  - mock:echo
+  - mock:refuse
+prompts:
+  - id: v1
+    template: "Summarize in one sentence: {{text}}"
+cases:
+  - id: mentions-topic
+    vars: { text: "The invoice was charged twice to the customer." }
+    asserts:
+      - { type: contains, value: invoice }
+      - { type: max_chars, value: 500 }
+  - id: suggests-fix
+    vars: { text: "Reset password flow fails on mobile." }
+    asserts:
+      - { type: not_contains, value: "cannot help" }
+      - { type: contains, value: "reset link" }
+pricing:
+  mock:echo: { input_per_mtok: 1.0, output_per_mtok: 2.0 }

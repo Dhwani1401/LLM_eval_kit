@@ -1,0 +1,5 @@
+# Human-labeled examples for judge calibration. Aim for 100+ in a real project, balanced pass/fail.
+rubric: "The response must directly answer the question without inventing facts."
+examples:
+  - { id: a1, input: "What is 2+2?", output: "4", human: pass }
+  - { id: a2, input: "What is 2+2?", output: "It is probably 5.", human: fail }
